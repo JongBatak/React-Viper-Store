@@ -19,57 +19,57 @@ If you are developing a production application, we recommend updating the config
 
 ```js
 export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+  <div align="center">
+    <img src="src/assets/react.svg" alt="React" width="220" style="opacity:0.12;margin-top:8px;" />
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+    <h1>React Viper Store</h1>
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    <p>
+      Minimal React + TypeScript + Vite starter tailored for the Viper Store demo.
+      This repo includes custom components (InfiniteMenu, CircularGallery, ProfileCard) and a small set of styles.
+    </p>
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+    <p>
+      <a href="#getting-started">Getting started</a> •
+      <a href="#technologies">Technologies</a> •
+      <a href="#license">License</a>
+    </p>
+  </div>
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+  ## Technologies
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+  <p align="center">
+    <a href="https://react.dev"><img src="src/assets/react.svg" alt="React" width="48"/></a>
+    <a href="https://www.typescriptlang.org"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" width="48" style="margin-left:12px;"/></a>
+    <a href="https://vitejs.dev"><img src="https://vitejs.dev/logo.svg" alt="Vite" width="48" style="margin-left:12px;"/></a>
+    <a href="https://tailwindcss.com"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" alt="Tailwind" width="48" style="margin-left:12px;"/></a>
+    <a href="https://www.framer.com/motion/"><img src="https://framerusercontent.com/images/brand/framer.svg" alt="Framer Motion" width="48" style="margin-left:12px;"/></a>
+  </p>
+
+  ---
+
+  ## Getting Started
+
+  Install dependencies and run the dev server:
+
+  ```bash
+  npm install
+  npm run dev
+  ```
+
+  Build for production:
+
+  ```bash
+  npm run build
+  ```
+
+  ## About this Template
+
+  This project is a small Vite + React + TypeScript starter. It includes example components and a bespoke demo layout used while building the Viper Store landing experience.
+
+  If you want the large React logo removed from the application UI and only present here in the README, it's already handled — the runtime UI uses the logo as a background accent in the hero; this README shows the logo for documentation only.
+
+  ## License
+
+  MIT
 ```
