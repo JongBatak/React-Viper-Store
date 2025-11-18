@@ -1,24 +1,27 @@
 .app-shell {
   --shell-x-pad: clamp(1.5rem, 4vw, 4rem);
+  --nav-height: 72px;
   position: relative;
   min-height: 100vh;
-  padding: 2.5rem var(--shell-x-pad) 3rem;
+  /* reserve space for the fixed nav so content doesn't sit under it */
+  padding: calc(var(--nav-height) + 1rem) var(--shell-x-pad) 3rem;
 }
 
 .nav {
-  position: sticky;
+  /* make the navbar fixed so it always sticks to the top without gaps */
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem var(--shell-x-pad);
-  margin: 0 calc(-1 * var(--shell-x-pad));
-  width: calc(100% + var(--shell-x-pad) * 2);
-  background-color: rgba(5, 5, 5, 0.85);
-  border-bottom: 1px solid rgba(229, 231, 235, 0.05);
+  background-color: rgba(5, 5, 5, 0.95);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.06);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  z-index: 10;
+  z-index: 60;
 }
 
 .nav-brand {
@@ -569,9 +572,16 @@
 }
 
 @media (max-width: 768px) {
+  :root {
+    --nav-height: 120px;
+  }
+
   .nav {
     flex-direction: column;
     gap: 1rem;
+    padding: 1rem var(--shell-x-pad);
+    left: 0;
+    right: 0;
   }
 
   .nav-links {
